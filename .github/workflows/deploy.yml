@@ -1,0 +1,40 @@
+name: Express Backend CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: CI and CD on EC2
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        run: node --check server.js
+
+      - name: Deploy backend
+        run: |
+          cd ~/ec2-practise
+          git fetch origin main
+          git reset --hard origin/main
+          npm ci --omit=dev
+          pm2 restart my-backend --update-env
+          pm2 save
