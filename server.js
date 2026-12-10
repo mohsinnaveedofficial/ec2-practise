@@ -6,6 +6,7 @@ const port = Number(process.env.PORT) || 3000;
 app.get("/health", (_req, res) => {
   res.json({
     status: "ok",
+    version: "v3",
     service: "ec2-practice-app",
     time: new Date().toISOString(),
   });
