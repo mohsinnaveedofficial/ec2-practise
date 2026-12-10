@@ -14,7 +14,7 @@ app.get("/health", (_req, res) => {
 app.get("/", (_req, res) => {
   res.type("html").send(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EC2 Practice App is Live </title><style>
+<title>EC2 Practice App </title><style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#e5edf8;font:16px system-ui,sans-serif}
 main{max-width:620px;padding:42px;border:1px solid #26364f;border-radius:18px;background:#111d30;box-shadow:0 20px 70px #0005}
 .tag{color:#58d6a5;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1{margin:.5rem 0 1rem;font-size:2.3rem}p{color:#aebbd0;line-height:1.6}.status{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border-radius:99px;background:#173b36;color:#8af0c5;font-size:.9rem}.dot{width:9px;height:9px;border-radius:50%;background:#43d69a}code{color:#92baff;background:#192944;padding:3px 7px;border-radius:5px}
