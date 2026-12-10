@@ -17,6 +17,26 @@ main{max-width:620px;padding:42px;border:1px solid #26364f;border-radius:18px;ba
 </style></head><body><main><div class="tag">EC2 deployment practice</div><h1>Your app is running.</h1><div class="status"><span class="dot"></span> Server is online</div><p>This lightweight Express app is listening for requests. Check <code>/health</code> for a JSON health response, or inspect the process and logs over SSH.</p></main></body></html>`);
 });
 
-app.listen(port, '0.0.0.0', () => {
+const server = app.listen(port, '0.0.0.0', () => {
   console.log(`EC2 practice app listening on port ${port}`);
 });
+
+let shuttingDown = false;
+
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`${signal} received; closing HTTP server...`);
+
+  server.close((error) => {
+    if (error) {
+      console.error('Error while closing HTTP server:', error);
+      process.exitCode = 1;
+    } else {
+      console.log('HTTP server closed cleanly.');
+    }
+  });
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
