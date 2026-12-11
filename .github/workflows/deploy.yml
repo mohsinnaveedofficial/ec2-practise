@@ -36,5 +36,5 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           npm ci --omit=dev
-          pm2 reload my-backend --update-env
+          pm2 reload ecosystem.config.js --update-env
           pm2 save
