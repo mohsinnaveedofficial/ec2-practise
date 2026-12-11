@@ -2,6 +2,8 @@ const express = require("express");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
+const instanceId = process.env.NODE_APP_INSTANCE ?? "standalone";
+const processLabel = `instance=${instanceId} pid=${process.pid}`;
 
 function pakistanTime(date = new Date()) {
   return new Intl.DateTimeFormat("en-PK", {
@@ -17,7 +19,7 @@ function pakistanTime(date = new Date()) {
 }
 
 function log(message) {
-  console.log(`[${pakistanTime()} PKT] ${message}`);
+  console.log(`[${pakistanTime()} PKT] [${processLabel}] ${message}`);
 }
 
 app.get("/health", (_req, res) => {
@@ -40,8 +42,13 @@ main{max-width:620px;padding:42px;border:1px solid #26364f;border-radius:18px;ba
 });
 
 const server = app.listen(port, "0.0.0.0", () => {
-  log(`EC2 practice app listening on port ${port}`);
+  log(`SERVER UP; listening on port ${port}`);
 });
+
+const heartbeat = setInterval(() => {
+  log(`HEARTBEAT; server is running (uptime=${Math.floor(process.uptime())}s)`);
+}, 30_000);
+heartbeat.unref();
 
 let shuttingDown = false;
 
@@ -49,7 +56,7 @@ function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
   log(
-    `${signal} received; closing HTTP server after ${Math.floor(process.uptime())} seconds of uptime...`,
+    `SERVER DOWN requested by ${signal}; closing HTTP server after ${Math.floor(process.uptime())}s uptime`,
   );
 
   server.close((error) => {
@@ -60,7 +67,7 @@ function shutdown(signal) {
       );
       process.exitCode = 1;
     } else {
-      log("HTTP server closed cleanly.");
+      log("SERVER DOWN; HTTP server closed cleanly");
     }
   });
 }
