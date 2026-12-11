@@ -1,3 +1,5 @@
+require("dotenv").config({ path: `${__dirname}/.env` });
+
 module.exports = {
   apps: [
     {
@@ -8,6 +10,9 @@ module.exports = {
       exec_mode: "cluster",
       wait_ready: true,
       listen_timeout: 10_000,
+      env: {
+        SKIP_PM2_READY: process.env.SKIP_PM2_READY || "false",
+      },
     },
   ],
 };
