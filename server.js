@@ -33,14 +33,6 @@ app.get("/health", (_req, res) => {
   });
 });
 
-app.get("/about", (_req, res) => {
-  res.json({
-    name: "EC2 Practice App",
-    service: "ec2-practice-app",
-    description: "A lightweight Express app for practicing EC2 deployment.",
-  });
-});
-
 app.get("/", (_req, res) => {
   res.type("html").send(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -54,10 +46,9 @@ main{max-width:620px;padding:42px;border:1px solid #26364f;border-radius:18px;ba
 const server = app.listen(port, "0.0.0.0", () => {
   log(`SERVER UP; listening on port ${port}`);
 
-  if (process.env.SKIP_PM2_READY === "true") {
-    log("PM2 ready signal intentionally skipped for testing");
-  } else if (typeof process.send === "function") {
-    process.send("ready");
+  if (typeof process.send === "function") {
+    // process.send("ready");
+    return;
     log(
       "PM2 ready signal sent; process can receive traffic from the new version",
     );
