@@ -3,12 +3,29 @@ const express = require("express");
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
+function pakistanTime(date = new Date()) {
+  return new Intl.DateTimeFormat("en-PK", {
+    timeZone: "Asia/Karachi",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).format(date);
+}
+
+function log(message) {
+  console.log(`[${pakistanTime()} PKT] ${message}`);
+}
+
 app.get("/health", (_req, res) => {
   res.json({
     status: "ok",
     version: "v3",
     service: "ec2-practice-app",
-    time: new Date().toISOString(),
+    time: pakistanTime(),
   });
 });
 
@@ -23,7 +40,7 @@ main{max-width:620px;padding:42px;border:1px solid #26364f;border-radius:18px;ba
 });
 
 const server = app.listen(port, "0.0.0.0", () => {
-  console.log(`EC2 practice app listening on port ${port}`);
+  log(`EC2 practice app listening on port ${port}`);
 });
 
 let shuttingDown = false;
@@ -31,14 +48,19 @@ let shuttingDown = false;
 function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
-  console.log(`${signal} received; closing HTTP server...`);
+  log(
+    `${signal} received; closing HTTP server after ${Math.floor(process.uptime())} seconds of uptime...`,
+  );
 
   server.close((error) => {
     if (error) {
-      console.error("Error while closing HTTP server:", error);
+      console.error(
+        `[${pakistanTime()} PKT] Error while closing HTTP server:`,
+        error,
+      );
       process.exitCode = 1;
     } else {
-      console.log("HTTP server closed cleanly.");
+      log("HTTP server closed cleanly.");
     }
   });
 }
