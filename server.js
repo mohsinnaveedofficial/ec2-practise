@@ -31,6 +31,14 @@ app.get("/health", (_req, res) => {
   });
 });
 
+app.get("/about", (_req, res) => {
+  res.json({
+    name: "EC2 Practice App",
+    service: "ec2-practice-app",
+    description: "A lightweight Express app for practicing EC2 deployment.",
+  });
+});
+
 app.get("/", (_req, res) => {
   res.type("html").send(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
