@@ -43,10 +43,14 @@ main{max-width:620px;padding:42px;border:1px solid #26364f;border-radius:18px;ba
 
 const server = app.listen(port, "0.0.0.0", () => {
   log(`SERVER UP; listening on port ${port}`);
-  if (typeof process.send === "function") {
-    process.send("ready");
-    log("PM2 ready signal sent; process can receive traffic");
-  }
+  setTimeout(() => {
+    if (typeof process.send === "function") {
+      process.send("ready");
+      log(
+        "PM2 ready signal sent; process can receive traffic from the new version",
+      );
+    }
+  }, 10000);
 });
 
 const heartbeat = setInterval(() => {
